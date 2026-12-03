@@ -12,6 +12,7 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "./ui";
+import { CorrespondenceDisclaimer } from "./CorrespondenceDisclaimer";
 
 const socials = [
   { label: "Facebook", href: site.social.facebook, Icon: FacebookIcon },
@@ -138,6 +139,12 @@ export function Footer() {
             </li>
           </ul>
         </div>
+      </div>
+
+      {/* Correspondence disclaimer — small print that belongs with the
+          Contact column above (it qualifies the email address listed there). */}
+      <div className="mx-auto max-w-[1600px] px-5 pb-10 sm:px-6 lg:px-8">
+        <CorrespondenceDisclaimer variant="compact" headingLevel={3} className="max-w-5xl border-t border-white/10 pt-6" />
       </div>
 
       {/* Bottom bar */}

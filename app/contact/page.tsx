@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
+import { CorrespondenceDisclaimer } from "@/components/CorrespondenceDisclaimer";
 import { ClockIcon, Container, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -60,6 +61,7 @@ export default function ContactPage() {
               </div>
             ))}
           </div>
+          <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-6" />
           <div className="mt-6">
             <MapEmbed />
           </div>
