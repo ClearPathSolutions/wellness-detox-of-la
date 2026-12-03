@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { blogPostTitle, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { BlogPostView } from "@/components/BlogPostView";
 import { getPost, postSlugs } from "@/lib/data/blog";
@@ -19,12 +19,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  // Fall back to the on-page title/excerpt when no SEO override is authored.
-  const title = post.metaTitle ?? post.title;
+  // metaTitle when set, else the H1; brand only within 60 chars (ClickUp
+  // 1dfjb8tm5yn). One string for <title>, og:title and twitter:title.
+  const title = blogPostTitle(post.title, post.metaTitle);
   const description = post.metaDescription ?? post.excerpt;
   return {
-    title,
+    title: { absolute: title },
     description,
+    // The layout's twitter title is the bare site name on every page.
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [post.hero],
+    },
     ...pageMeta({
       path: `/${slug}`,
       title,

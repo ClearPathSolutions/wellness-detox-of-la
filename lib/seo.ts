@@ -113,6 +113,26 @@ export type PageMetaOptions = {
  *     ...pageMeta({ path: "/about", title: "About Us", description: "..." }),
  *   }
  */
+/** Longest blog-post <title> we aim for (ClickUp 1dfjb8tm5yn). */
+export const BLOG_TITLE_MAX = 60;
+
+/**
+ * Finished <title> for a blog post (also og:title / twitter:title): the post's
+ * metaTitle when set, else the H1. Any brand already on it is stripped, then
+ * " | Wellness Detox of LA" or " | Wellness Detox LA" is added, whichever keeps
+ * it within 60 chars, else none. Never truncated, never "…".
+ */
+export function blogPostTitle(h1: string, seoTitle?: string | null): string {
+  const base = (seoTitle?.trim() || h1)
+    .replace(/\s*[|–—-]\s*Wellness Detox (of )?LA\s*$/i, "")
+    .trim();
+  for (const brand of [site.name, site.shortName]) {
+    const withBrand = `${base} | ${brand}`;
+    if (withBrand.length <= BLOG_TITLE_MAX) return withBrand;
+  }
+  return base;
+}
+
 export function pageMeta({
   path,
   title,
