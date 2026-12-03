@@ -61,7 +61,6 @@ export default function ContactPage() {
               </div>
             ))}
           </div>
-          <CorrespondenceDisclaimer headingLevel={3} className="mt-6" />
           <div className="mt-6">
             <MapEmbed />
           </div>
@@ -74,6 +73,10 @@ export default function ContactPage() {
         <div>
           <ContactForm />
         </div>
+
+        {/* Full width under both columns, so the form always comes first —
+            on mobile the columns stack and this lands after the form. */}
+        <CorrespondenceDisclaimer headingLevel={3} className="lg:col-span-2" />
       </Container>
     </>
   );

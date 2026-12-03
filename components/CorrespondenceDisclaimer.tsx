@@ -3,7 +3,7 @@ import { useId } from "react";
 /* Electronic communications & formal correspondence disclaimer.
    The wording is fixed (Quadrant Health Group legal) — do not edit, reword or
    add contact details here. The full text appears in two places:
-     - this box, on the contact page below the email / phone / address list;
+     - this box, on the contact page, full width below the contact form;
      - its own section in the Terms of Service (data/legal/terms-of-service.html),
        which the footer links to via CORRESPONDENCE_DISCLAIMER_ID. */
 
