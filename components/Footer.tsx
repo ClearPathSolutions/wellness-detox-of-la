@@ -12,7 +12,7 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "./ui";
-import { CorrespondenceDisclaimer } from "./CorrespondenceDisclaimer";
+import { CORRESPONDENCE_DISCLAIMER_ID, CORRESPONDENCE_DISCLAIMER_TITLE } from "./CorrespondenceDisclaimer";
 
 const socials = [
   { label: "Facebook", href: site.social.facebook, Icon: FacebookIcon },
@@ -141,10 +141,15 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Correspondence disclaimer — small print that belongs with the
-          Contact column above (it qualifies the email address listed there). */}
+      {/* Correspondence disclaimer — one line of small print under the
+          Contact column above (it qualifies the email address listed there);
+          the full text is a section of the Terms of Service. */}
       <div className="mx-auto max-w-[1600px] px-5 pb-10 sm:px-6 lg:px-8">
-        <CorrespondenceDisclaimer variant="compact" headingLevel={3} className="max-w-5xl border-t border-white/10 pt-6" />
+        <p className="max-w-5xl border-t border-white/10 pt-6 text-xs leading-relaxed text-white/60">
+          <Link href={`${LEGAL_PATHS.terms}#${CORRESPONDENCE_DISCLAIMER_ID}`} className="underline underline-offset-2 hover:text-white">
+            {CORRESPONDENCE_DISCLAIMER_TITLE}
+          </Link>
+        </p>
       </div>
 
       {/* Bottom bar */}

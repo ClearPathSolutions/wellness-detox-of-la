@@ -61,7 +61,7 @@ export default function ContactPage() {
               </div>
             ))}
           </div>
-          <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-6" />
+          <CorrespondenceDisclaimer headingLevel={3} className="mt-6" />
           <div className="mt-6">
             <MapEmbed />
           </div>
