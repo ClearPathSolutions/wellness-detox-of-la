@@ -11,7 +11,7 @@ export const site = {
   url: "https://wellnessdetoxla.com",
   phone: "866-591-0888",
   phoneHref: "tel:+18665910888",
-  email: "info@wellnessdetoxla.com",
+  email: "info@wellnessdetox.la",
   address: {
     street: "625 E Phillips Blvd",
     city: "Pomona",

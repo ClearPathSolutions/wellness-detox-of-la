@@ -31,7 +31,7 @@ export const editorial: EditorialFields = {
   // Brand name exactly as the footer prints it ("© Wellness Detox of LA").
   facilityName: site.name,
   domain: new URL(site.url).hostname,
-  editorialEmail: "info@wellnessdetoxla.com",
+  editorialEmail: "info@wellnessdetox.la",
   // As shown on the site; the tel: form is derived from site.phoneHref.
   phone: site.phone,
   phoneTel: site.phoneHref.replace(/^tel:/, ""),
