@@ -26,7 +26,7 @@ export function clarionSiteKey(): string | null {
   if (warned) return null;
   warned = true;
   console.error(
-    "[clarion] CLARION_SITE_KEY is not set. The chat widget, the blog embed and " +
+    "[clarion] CLARION_SITE_KEY is not set. The chat widget, the blog (/blog, /blog/{slug}) and " +
       "form capture will not render, and both lead forms will fall back to their " +
       "degraded paths. Set it in Vercel → Settings → Environment Variables."
   );

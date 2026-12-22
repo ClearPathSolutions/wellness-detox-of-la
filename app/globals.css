@@ -359,23 +359,35 @@ p {
   font-weight: 600;
 }
 
-/* Clarion blog embed — post body links.
-   The embed renders outside `.prose`, so nothing was restoring link styling
-   after Preflight's `a { color: inherit; text-decoration: inherit }`. A post's
-   table of contents and its citations were rendering as plain body text that
-   gave no sign of being clickable. Scoped to the post body so the card links
-   in the listing keep their own treatment. */
-[data-clarion-blog] .clarion-blog-body a {
-  color: var(--color-rose-dark);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+/* Clarion blog posts (/blog/{slug}, app/blog/[slug]). The body is Clarion's
+   HTML inside .prose; these cover what .prose does not.
+   Tables: processBody() wraps each in .table-scroll, which scrolls sideways
+   inside its own box on phones (375px) instead of widening the page. */
+.clarion-article .table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
-
-/* Clarion blog embed — listing card covers.
-   The embed boxes them at 16:9, but Clarion draws its covers at 1200x630 with
-   the headline near the left edge, so object-fit: cover was trimming the
-   artwork's sides. Matching the cover's own shape shows all of it. The post
-   view already sizes its cover naturally (aspect-ratio: auto). */
-[data-clarion-blog] .clarion-blog-card .clarion-blog-cover {
-  aspect-ratio: 1200 / 630;
+.clarion-article table {
+  min-width: 32rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.clarion-article table p {
+  margin: 0;
+}
+.clarion-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+.clarion-article li > p {
+  margin: 0;
+}
+/* Long URLs and citations must wrap, not push the page sideways. */
+.clarion-article {
+  overflow-wrap: anywhere;
+}
+.clarion-article table {
+  overflow-wrap: normal;
 }

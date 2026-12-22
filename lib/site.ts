@@ -39,11 +39,11 @@ export const site = {
   },
   analyticsId: "GT-WP5ML73R",
   widgets: {
-    // Clarion Labs — chat widget, blog embed, and contact/insurance form capture.
+    // Clarion Labs — chat widget, blog posts (lib/clarion-blog.ts), and contact/insurance form capture.
     //
     // The site key is NOT here: it comes from the CLARION_SITE_KEY environment
     // variable, read by the server components that render the Clarion scripts
-    // (components/Clarion.tsx and app/blog/page.tsx). This module is imported by
+    // (components/Clarion.tsx, and lib/clarion-blog.ts for the blog feed). This module is imported by
     // client components too, and a non-NEXT_PUBLIC_ variable read from one is
     // inlined as `undefined` at build time — so the key has to be read server-side
     // and passed down, never sourced from here.
